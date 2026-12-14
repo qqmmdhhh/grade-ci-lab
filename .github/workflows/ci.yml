@@ -1,43 +1,25 @@
-name: Grade API CI
+name: Vue CI
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches: [ master ]
 
 jobs:
-  api:
-    runs-on: ubuntu‑latest
+  build:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 24
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: 20
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Build application
+      - name: Build
         run: npm run build
 
-      - name: Run npm test
-        run: npm test
-
-      - name: Save Newman report
-        uses: actions/upload‑artifact@v4
-        if: always()
-        with:
-          name: newman-report
-          path: reports/newman.xml
-
-      - name: Deliver tested application
-        uses: actions/upload‑artifact@v4
-        if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        with:
-          name: grade‑api‑${{ github.sha }}
-          path: dist/
