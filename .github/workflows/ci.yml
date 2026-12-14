@@ -2,9 +2,9 @@ name: Grade API CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
   pull_request:
-    branches: [ main ]
+    branches: [ master ]
 
 jobs:
   api:
@@ -36,7 +36,7 @@ jobs:
           path: reports/newman.xml
 
       - name: Deliver tested application
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4
         with:
           name: grade-api-${{ github.sha }}
