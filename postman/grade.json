@@ -170,7 +170,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"score\":100}\r\n",
+          "raw": "{\"score\":100}\r\n\r\n",
           "options": {
             "raw": {
               "language": "json"
